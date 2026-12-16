@@ -102,8 +102,8 @@ a.plan{text-decoration:none}
 <script>
 const AV="fotodeperfiliris.jpg";
 const POSTS=[
-{id:1,t:"Prévia do privado 🔥",type:"video",blur:5,mute:false,src:"https://pub-0ab78be9c7654932bc4151abc06974e8.r2.dev/slot1maya.mp4",d:"Hoje"},
-{id:2,t:"Prévia do privado 🔥",type:"video",blur:10,mute:true,src:"https://pub-d5c7f58a824c4ef59fa9dde5e9ad6116.r2.dev/slot2maya.mp4",d:"Ontem"},
+{id:1,t:"Prévia do privado 🔥",type:"video",blur:5,mute:false,src:"slot1iris.mp4",d:"Hoje"},
+{id:2,t:"Prévia do privado 🔥",type:"image",blur:5,src:"slot2iris.jpg",d:"Ontem"},
 {id:3,t:"Prévia do privado 🔥",type:"video",blur:10,mute:true,src:"https://pub-677dd5db7c1e402fb91bcf990a026055.r2.dev/crtv%2012%2B1%20(1).mp4",d:"2 dias"}];
 let S={likes:[],saved:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem("mayarodrigues_state")||"{}"))}catch(e){}
@@ -125,13 +125,14 @@ function render(){
     const meta=p.type==="video"?"▶ 1 vídeo":"1 foto";
     const pv=p.type==="video"
       ?`<video class="pv" data-blur="${p.blur||10}" data-mute="${p.mute?1:0}" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" tabindex="-1"><source src="${p.src}" type="video/mp4"></video>`
-      :`<img class="pv" src="${p.src}" alt="" draggable="false">`;
+      :`<img class="pv" data-blur="${p.blur||10}" src="${p.src}" alt="" draggable="false">`;
     return `<article class="card"><div class="ph"><img class="avatar" src="${AV}" alt=""><div><b>Maya Rodrigues</b><small>@maya.rodriguesex · ${p.d}</small></div></div>
     <div class="txt">${p.t}</div>
     <div class="media" oncontextmenu="return false">${pv}<div class="cz">${ic.lock}<span>Assine para ver o vídeo completo</span></div></div>
     <div class="acts"><div><button class="ib ${S.likes.includes(p.id)?"on":""}" data-l="${p.id}">${ic.heart}</button><button class="ib" data-c="1">${ic.chat}</button><button class="ib" data-tip="1">${ic.usd}</button></div><button class="ib ${S.saved.includes(p.id)?"on":""}" data-b="${p.id}" style="${S.saved.includes(p.id)?"color:var(--a1)":""}">${ic.bm}</button></div></article>`}).join("");
-  applySound();
+  applySound();applyImageBlur();
 }
+function applyImageBlur(){document.querySelectorAll("img.pv[data-blur]").forEach(im=>{const m=im.closest(".media");if(m)setTimeout(()=>m.classList.add("cens"),(+im.dataset.blur||10)*1000)});}
 let sound=false;
 function applySound(){
   document.querySelectorAll("video.pv").forEach(v=>{
