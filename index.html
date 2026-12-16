@@ -119,8 +119,8 @@ lock:'<svg class="lockic" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 
 function render(){
   $("#stats").innerHTML=`<span>451 fotos</span><span>▶ 195</span><span>♥ ${(147000+S.likes.length).toLocaleString("pt-BR")}</span>`;
-  document.querySelectorAll(".tab")[0].textContent="6.000 Postagens";
-  document.querySelectorAll(".tab")[1].textContent="10.000 Mídias";
+  document.querySelectorAll(".tab")[0].textContent="344 Postagens";
+  document.querySelectorAll(".tab")[1].textContent="646 Mídias";
   $("#feed").innerHTML=POSTS.map(p=>{
     const meta=p.type==="video"?"▶ 1 vídeo":"1 foto";
     const pv=p.type==="video"
