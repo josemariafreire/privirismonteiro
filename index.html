@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maya Rodrigues — Meu privado</title>
+<title>Iris Monteiro — Meu privado</title>
 <style>
 :root{--bg:#0f0e14;--card:#191821;--ink:#f3efe8;--mute:#9a95a6;--line:#2a2833;--a1:#e8873f;--a2:#f0c49a;--a3:#e9a595;--lock:#22202b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="light"]{--bg:#f6f3ee;--card:#fff;--ink:#1b1a22;--mute:#76727f;--line:#e6e1d8;--lock:#efeae0}
@@ -79,10 +79,10 @@ a.plan{text-decoration:none}
   <section class="card">
     <div class="banner"><img src="fotodecapairis.jpg" alt=""></div>
     <div class="pbody">
-      <img class="avatar" src="fotodeperfiliris.jpg" alt="Maya Rodrigues">
+      <img class="avatar" src="fotodeperfiliris.jpg" alt="Iris Monteiro">
       <div class="stats" id="stats"></div>
-      <h1>Maya Rodrigues <svg class="vb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 2 3.1-.2 1 3 2.6 1.8-1 3 1 3-2.6 1.8-1 3-3.1-.2L12 22l-2.4-2-3.1.2-1-3L2.9 15.4l1-3-1-3 2.6-1.8 1-3 3.1.2z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></h1>
-      <div class="handle">@maya.rodriguesex</div>
+      <h1>Iris Monteiro <svg class="vb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 2 3.1-.2 1 3 2.6 1.8-1 3 1 3-2.6 1.8-1 3-3.1-.2L12 22l-2.4-2-3.1.2-1-3L2.9 15.4l1-3-1-3 2.6-1.8 1-3 3.1.2z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></h1>
+      <div class="handle">@euirismonteiroo</div>
       <p class="bio">Bem-vindo ao meu privado 🔥 Aqui você encontra fotos e vídeos exclusivos, conteúdo novo toda semana e muito mais que eu não posto em nenhum outro lugar.</p>
       <h3>Assinaturas</h3>
       <a class="plan" href="#CHECKOUT_1MES"><span>1 mês</span><span>R$ 9,90</span></a>
@@ -106,8 +106,8 @@ const POSTS=[
 {id:2,t:"Prévia do privado 🔥",type:"image",blur:5,src:"slot2iris.jpg",d:"Ontem"},
 {id:3,t:"Prévia do privado 🔥",type:"video",blur:10,mute:true,src:"https://pub-677dd5db7c1e402fb91bcf990a026055.r2.dev/crtv%2012%2B1%20(1).mp4",d:"2 dias"}];
 let S={likes:[],saved:[]};
-try{Object.assign(S,JSON.parse(localStorage.getItem("mayarodrigues_state")||"{}"))}catch(e){}
-const save=()=>{try{localStorage.setItem("mayarodrigues_state",JSON.stringify(S))}catch(e){}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("irismonteiro_state")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("irismonteiro_state",JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
 let tab="p";
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)};
@@ -126,7 +126,7 @@ function render(){
     const pv=p.type==="video"
       ?`<video class="pv" data-blur="${p.blur||10}" data-mute="${p.mute?1:0}" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" tabindex="-1"><source src="${p.src}" type="video/mp4"></video>`
       :`<img class="pv" data-blur="${p.blur||10}" src="${p.src}" alt="" draggable="false">`;
-    return `<article class="card"><div class="ph"><img class="avatar" src="${AV}" alt=""><div><b>Maya Rodrigues</b><small>@maya.rodriguesex · ${p.d}</small></div></div>
+    return `<article class="card"><div class="ph"><img class="avatar" src="${AV}" alt=""><div><b>Iris Monteiro</b><small>@euirismonteiroo · ${p.d}</small></div></div>
     <div class="txt">${p.t}</div>
     <div class="media" oncontextmenu="return false">${pv}<div class="cz">${ic.lock}<span>Assine para ver o vídeo completo</span></div></div>
     <div class="acts"><div><button class="ib ${S.likes.includes(p.id)?"on":""}" data-l="${p.id}">${ic.heart}</button><button class="ib" data-c="1">${ic.chat}</button><button class="ib" data-tip="1">${ic.usd}</button></div><button class="ib ${S.saved.includes(p.id)?"on":""}" data-b="${p.id}" style="${S.saved.includes(p.id)?"color:var(--a1)":""}">${ic.bm}</button></div></article>`}).join("");
