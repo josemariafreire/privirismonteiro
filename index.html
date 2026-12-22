@@ -102,7 +102,7 @@ a.plan{text-decoration:none}
 <script>
 const AV="fotodeperfiliris.jpg";
 const POSTS=[
-{id:1,t:"Prévia do privado 🔥",type:"video",blur:5,mute:false,src:"slot1iris.mp4",d:"Hoje"},
+{id:1,t:"Prévia do privado 🔥",type:"video",blur:0,mute:false,src:"slot1iris.mp4",d:"Hoje"},
 {id:2,t:"Prévia do privado 🔥",type:"image",blur:5,src:"slot2iris.jpg",d:"Ontem"},
 {id:3,t:"Prévia do privado 🔥",type:"image",blur:0,src:"slot3iris2.jpg",d:"2 dias"}];
 let S={likes:[],saved:[]};
@@ -124,11 +124,11 @@ function render(){
   $("#feed").innerHTML=POSTS.map(p=>{
     const meta=p.type==="video"?"▶ 1 vídeo":"1 foto";
     const pv=p.type==="video"
-      ?`<video class="pv" data-blur="${p.blur||10}" data-mute="${p.mute?1:0}" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" tabindex="-1"><source src="${p.src}" type="video/mp4"></video>`
+      ?`<video class="pv" data-blur="${p.blur??10}" data-mute="${p.mute?1:0}" autoplay muted loop playsinline preload="auto" disablepictureinpicture controlslist="nodownload noplaybackrate" tabindex="-1"><source src="${p.src}" type="video/mp4"></video>`
       :`<img class="pv" data-blur="${p.blur??10}" src="${p.src}" alt="" draggable="false">`;
     return `<article class="card"><div class="ph"><img class="avatar" src="${AV}" alt=""><div><b>Iris Monteiro</b><small>@euirismonteiroo · ${p.d}</small></div></div>
     <div class="txt">${p.t}</div>
-    <div class="media" oncontextmenu="return false">${pv}<div class="cz">${ic.lock}<span>Assine para ver o vídeo completo</span></div></div>
+    <div class="media${p.type==="video"&&p.blur===0?" cens":""}" oncontextmenu="return false">${pv}<div class="cz">${ic.lock}<span>Assine para ver o vídeo completo</span></div></div>
     <div class="acts"><div><button class="ib ${S.likes.includes(p.id)?"on":""}" data-l="${p.id}">${ic.heart}</button><button class="ib" data-c="1">${ic.chat}</button><button class="ib" data-tip="1">${ic.usd}</button></div><button class="ib ${S.saved.includes(p.id)?"on":""}" data-b="${p.id}" style="${S.saved.includes(p.id)?"color:var(--a1)":""}">${ic.bm}</button></div></article>`}).join("");
   applySound();applyImageBlur();
 }
@@ -163,7 +163,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("timeupdate",e=>{
   const v=e.target;if(!v.matches||!v.matches("video.pv"))return;
-  const m=v.closest(".media");if(m)m.classList.toggle("cens",v.currentTime>=(+v.dataset.blur||10));
+  const m=v.closest(".media");if(m)m.classList.toggle("cens",v.currentTime>=(+v.dataset.blur??10));
 },true);
 render();
 </script>
